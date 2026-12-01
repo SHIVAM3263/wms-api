@@ -86,7 +86,7 @@ conflict with current state (occupied location, duplicate pallet, stale unload),
 | | Local / evaluation | Hosted |
 |---|---|---|
 | Database | SQLite file at `SQLITE_PATH` | PostgreSQL (Neon free tier) via `DATABASE_URL` |
-| Concurrency | SQLite serialises writers; partial unique constraints are the backstop | Shuttle row `SELECT … FOR UPDATE` serialises operations, plus the same constraints |
+| Concurrency | `IMMEDIATE` transactions queue concurrent operations for the write lock; partial unique constraints are the backstop | Shuttle row `SELECT … FOR UPDATE` serialises operations, plus the same constraints |
 | Server | `runserver` | `gunicorn` (2 workers) on Render free web service, `build.sh` migrates and seeds |
 | Login throttle | per process (local-memory cache) | per gunicorn worker (not shared; see DESIGN.md) |
 | Cold start | none | Render free services sleep after ~15 min idle; first request can take ~1 min |
