@@ -92,7 +92,7 @@ else:
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": os.environ.get("SQLITE_PATH") or str(BASE_DIR / "db.sqlite3"),
             # Wait for a competing writer instead of failing immediately.
-            "OPTIONS": {"timeout": 20},
+            "OPTIONS": {"timeout": 20,"transaction_mode": "IMMEDIATE"},
         }
     }
 
