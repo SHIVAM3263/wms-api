@@ -5,7 +5,7 @@ token authentication, role-based permissions (admin / auditor / technician), loa
 operations, a shuttle status record and occupancy history.
 
 The UI, the main documentation (`README.md`, `DESIGN.md`, `AI_USAGE.md`) and the Playwright suite
-live in the UI repository: **<UI_REPO_URL>**.
+live in the UI repository: **https://github.com/SHIVAM3263/wms-ui**.
 
 ## Runtime
 
